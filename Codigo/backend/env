@@ -1,0 +1,7 @@
+APP_ADMIN_USER=adminCerto
+APP_ADMIN_PASSWORD=Luluzinhababalu_
+#DB_URL=jdbc:sqlserver://ponto-certo-server.database.windows.net:1433;database=bd-ponto-certo;user=adminCerto@ponto-certo-server;password=Luluzinhababalu_;encrypt=true;trustServerCertificate=false;hostNameInCertificate=*.database.windows.net;loginTimeout=30;
+#DB_USERNAME=adminCerto
+#DB_PASSWORD=Luluzinhababalu_
+JWT_SECRET=2abd88b37704ecf84f2457d64a25c60e
+NVD_API_KEY=34ed38e3-9eab-4bd2-9816-3d010ca074ed

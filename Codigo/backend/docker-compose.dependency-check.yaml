@@ -1,0 +1,13 @@
+services:
+  dependency-check:
+    image: owasp/dependency-check
+    env_file: ./.env
+    volumes:
+      - ./:/src
+      - ./relatorio:/report
+    command: >
+      --project "backend-java-app"
+      --scan /src
+      --format HTML
+      --format JSON
+      --out /report

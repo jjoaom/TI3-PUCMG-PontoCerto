@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Bem-vindo</title>
+</head>
+
+<body style="font-family: Arial, sans-serif; color: #333; line-height: 1.6; padding: 20px; background-color: #f4f4f4;">
+  
+  <div style="max-width: 600px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.05);">
+    
+    <h2>Olá, <span th:text="${name}">usuário</span>!</h2>
+    <p>Seja bem-vindo à <strong>Mercearia Ponto Certo</strong>. Estamos felizes em ter você conosco.</p>
+    
+    <p>Agora você já pode acessar sua conta e aproveitar nossas ofertas.</p>
+
+    <p style="color: #999;">Se precisar de ajuda, responda este e-mail.</p>
+  </div>
+
+  <hr style="margin-top: 20px; border: 0; border-top: 1px solid #ddd;">
+  <small style="display: block; text-align: center; color: #999;">&copy; <span th:text="${year}">2025</span> Mercearia Ponto Certo</small>
+
+</body>
+
+</html>

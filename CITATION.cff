@@ -1,0 +1,34 @@
+cff-version: 1.0.1
+message: Please cite this software using these metadata.
+title: Ponto Certo
+authors:
+  - family-names: Carvalho
+    given-names: Erick Guedes de
+  - family-names: Golçalves
+    given-names: João Marcos de Aquino
+  - family-names: Teixeira
+    given-names: Luiz Gustavo Fagundes
+  - family-names: Nogueira
+    given-names: João Victor dos Santos
+  - family-names: Leal
+    given-names: Caio Gabriel de Lima
+  - family-names: Costa
+    given-names: Ian Nycolas Fernandes
+  - name-suffix: Professor
+    affiliation: PUC Minas
+    family-names: Aramuni
+    given-names: João Paulo Carneiro
+  - name-suffix: Professor
+    affiliation: PUC Minas
+    family-names: Marques
+    given-names: Ramon Lacerda
+  - name-suffix: Professor
+    affiliation: PUC Minas
+    family-names: Cunha
+    given-names: Bernardo Guerra Pereira
+keywords:
+  - mercearia
+repository-code: https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2025-2-ti3-9577100-pontocerto.git
+license: CC-BY-4.0
+version: 1.0.0
+date-released: 2022-07-14

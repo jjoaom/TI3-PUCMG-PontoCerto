@@ -1,0 +1,39 @@
+name: Trivy - Docker Image Vulnerability Scan
+
+on:
+  workflow_dispatch:
+
+permissions:
+  security-events: write  # Necessário para upload SARIF
+
+jobs:
+  trivy-docker-scan:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Checkout do código (necessário se você buildar a imagem Docker localmente)
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      # 2. Build da imagem Docker local (opcional, caso você queira escanear a imagem construída do seu código)
+      - name: Build Docker image
+        run: |
+          docker build -t meu-app-backend:latest ./Codigo/backend
+
+      # 3. Scan da imagem Docker com Trivy
+      - name: Run Trivy Docker image scan
+        uses: aquasecurity/trivy-action@0.33.0
+        with:
+          scan-type: 'image'
+          image-ref: 'meu-app-backend:latest'  # Imagem que você construiu
+          format: 'sarif'
+          output: 'trivy-docker-results.sarif'
+          severity: 'CRITICAL,HIGH'
+
+      # 4. Upload do SARIF para o GitHub Security tab
+      - name: Upload Trivy SARIF to GitHub Security tab
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: 'trivy-docker-results.sarif'

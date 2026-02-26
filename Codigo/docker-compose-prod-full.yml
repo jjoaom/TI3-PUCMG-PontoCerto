@@ -1,0 +1,48 @@
+services:
+
+  mysql:
+    build:
+      context: ./databaseSQL
+      dockerfile: Dockerfile
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: pontocerto
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - backend-net
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.azure
+    restart: always
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/pontocerto
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: root
+
+      # NÃO usar Flyway
+      SPRING_JPA_HIBERNATE_DDL_AUTO: none
+
+      JAVA_TOOL_OPTIONS: "-XX:+UseContainerSupport -XX:MaxRAMPercentage=75"
+
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - backend-net
+
+volumes:
+  mysql-data:
+
+networks:
+  backend-net:

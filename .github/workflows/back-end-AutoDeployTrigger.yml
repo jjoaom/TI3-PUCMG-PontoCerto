@@ -1,0 +1,30 @@
+name: Trigger auto deployment for back-end
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout to the branch
+        uses: actions/checkout@v2
+
+      - name: Azure Login
+        uses: azure/login@v2
+        with:
+          creds: ${{ secrets.BACKEND_AZURE_CREDENTIALS }}
+
+      - name: Build and push container image to registry
+        uses: azure/container-apps-deploy-action@v2
+        with:
+          appSourcePath: ./Codigo/backend
+          dockerfilePath: Dockerfile
+          registryUrl: pontocerto.azurecr.io
+          registryUsername: ${{ secrets.BACKEND_REGISTRY_USERNAME }}
+          registryPassword: ${{ secrets.BACKEND_REGISTRY_PASSWORD }}
+          containerAppName: back-end
+          resourceGroup: pontoCerto
+          imageToBuild: pontocerto.azurecr.io/back-end:${{ github.sha }}
+

@@ -1,0 +1,23 @@
+name: SonarQube-Frontend
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    name: Frontend analysis
+    runs-on: ubuntu-latest
+    
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: SonarSource/sonarqube-scan-action@v6
+        with:
+          projectBaseDir: Codigo/frontend/pontocerto
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_FRONTEND_TOKEN }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}

@@ -1,0 +1,89 @@
+Table user {
+  id_user int [pk, increment]
+  nome varchar(45)
+  email varchar(45) [unique]
+  password varchar(255)
+  telefone varchar(20)
+  tipo_usuario enum('cliente', 'admin') [default: 'cliente']
+  cpf varchar(11)
+}
+
+Table produto {
+  id_produto int [pk, increment]
+  nome varchar(45)
+  descricao varchar(100)
+  preco decimal(10,2)
+  estoque int [default: 0]
+  categoria varchar(50)
+  status enum('ativo', 'inativo') [default: 'ativo']
+  url_imagem varchar(255)
+}
+
+Table promocao {
+  id_promocao int [pk, increment]
+  classeProduto varchar(255)
+  desconto_percentual decimal(5,2)
+  data_inicio date
+  data_fim date
+  id_produto int [ref: > produto.id_produto]
+  titulo varchar(255)
+  fraseImpacto varchar(45)
+  status tinyint [default: 1]
+}
+
+Table endereco {
+  id_endereco int [pk, increment]
+  id_usuario int [ref: > user.id_user]
+  cep varchar(9)
+  logradouro varchar(100)
+  numero int
+  complemento varchar(50)
+  bairro varchar(50)
+  cidade varchar(50)
+  estado varchar(2)
+}
+
+Table pedido {
+  id_pedido int [pk, increment]
+  id_usuario int [ref: > user.id_user]
+  data_pedido datetime [default: `CURRENT_TIMESTAMP`]
+  status enum('aguardando_pagamento', 'em_preparacao', 'a_caminho', 'entregue', 'cancelado') [default: 'aguardando_pagamento']
+  pedidocol varchar(45)
+  valor_total decimal(10,2)
+}
+
+Table itemPedido {
+  id_itemPedido int [pk, increment]
+  id_pedido int [ref: > pedido.id_pedido]
+  id_produto int [ref: > produto.id_produto]
+  quantidade int
+  itemPedidocol int
+  preco_unitario decimal(10,2)
+}
+
+Table carrinho {
+  id_carrinho int [pk, increment]
+  id_user int [ref: > user.id_user]
+  data_criacao datetime [default: `CURRENT_TIMESTAMP`]
+}
+
+Table itemCarrinho {
+  id_itemCarrinho int [pk, increment]
+  id_carrinho int [ref: > carrinho.id_carrinho]
+  id_produto int [ref: > produto.id_produto]
+  quantidade int
+}
+
+Table receita {
+  id_receita int [pk, increment]
+  id_user int [ref: > user.id_user]
+  titulo varchar(100)
+  data_criacao datetime [default: `CURRENT_TIMESTAMP`]
+}
+
+Table receita_produto {
+  id_receita_produto int [pk, increment]
+  id_receita int [ref: > receita.id_receita]
+  id_produto int [ref: > produto.id_produto]
+  quantidade int [default: 1]
+}

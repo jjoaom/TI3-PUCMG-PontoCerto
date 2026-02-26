@@ -1,0 +1,2 @@
+#VITE_API_URL=https://back-end.greenglacier-de21c4cf.brazilsouth.azurecontainerapps.io # ou localhost:8080 para teste local
+VITE_API_URL=http://localhost:8080/api

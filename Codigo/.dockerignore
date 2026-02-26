@@ -1,0 +1,66 @@
+# Node.js specific
+node_modules/
+npm-debug.log
+yarn-debug.log
+
+# Java specific
+target/
+*.class
+.gradle/
+
+# Build outputs
+dist/
+build/
+out/
+
+# Test files
+test/
+tests/
+*_test.go
+
+# IDE and editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Version control
+.git/
+.gitignore
+.svn/
+.hg/
+
+# Environment and secrets
+.env*
+*.env
+*.pem
+*.key
+*.crt
+config.local.*
+*.local.yml
+.secrets
+
+# Documentation
+/docs/
+*.md
+README*
+HELP.md
+
+# Docker files
+Dockerfile*
+docker-compose*
+compose.yaml
+
+# Temporary and local files
+tmp/
+temp/
+*.tmp
+.local/
+local/
+
+# Miscellaneous
+*.log
+
+# Exclude Java wrapper and Maven files from ignore (do NOT add them)
+# Exclude *.lock files from ignore (do NOT add them)
+# Exclude .mvnw and .mvn directories from ignore (do NOT add them)

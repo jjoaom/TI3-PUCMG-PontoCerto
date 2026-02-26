@@ -1,0 +1,54 @@
+services:
+  java-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: java-app
+    restart: unless-stopped
+    init: true
+    ports:
+      - "8080:8080"  # Exposed by Dockerfile, main app port
+    env_file: ./.env  # Uncomment if .env file exists
+    # If your app requires external services (e.g., databases), add them below and configure depends_on
+    # depends_on:
+    #   - postgres
+    #   - redis
+    networks:
+      - appnet
+
+# Example external service configuration (uncomment and configure if needed)
+#  postgres:
+#    image: postgres:latest
+#    restart: unless-stopped
+#    environment:
+#      POSTGRES_USER: user
+#      POSTGRES_PASSWORD: password
+#      POSTGRES_DB: dbname
+#    ports:
+#      - "5432:5432"
+#    volumes:
+#      - pgdata:/var/lib/postgresql/data
+#    healthcheck:
+#      test: ["CMD-SHELL", "pg_isready -U user"]
+#      interval: 10s
+#      timeout: 5s
+#      retries: 5
+#    networks:
+#      - appnet
+
+#  redis:
+#    image: redis:latest
+#    restart: unless-stopped
+#    ports:
+#      - "6379:6379"
+#    networks:
+#      - appnet
+
+networks:
+  appnet:
+    driver: bridge
+
+# Uncomment if you add a database service above
+#volumes:
+#  pgdata:
+#    driver: local

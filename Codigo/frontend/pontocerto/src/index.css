@@ -1,0 +1,175 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overscroll-behavior: none;
+  -webkit-touch-callout: none;
+  -webkit-text-size-adjust: 100%;
+}
+
+
+#root {
+  height: 100%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+header, footer {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+
+/*Cor azul da logo*/
+.azul-bg{
+    background-color: #003b8b;
+}
+.azul{
+    color: #003b8b;
+}
+.azul-hover:hover{
+  color: #003b8b;
+}
+.azul-bg-hover:hover{
+  background-color: #003b8b;
+}
+.amarelo-bg{
+    background-color: #f8cf20;
+}
+.amarelo{
+    color: #f8cf20;
+}
+.amarelo-hover:hover{
+  color: #f8cf20;
+}
+.amarelo-bg-hover:hover{
+  background-color: #f8cf20;
+}
+
+
+/*Efeito de https://ianlunn.github.io/Hover/ */
+.hvr-underline-from-left {
+  display: inline-block;
+  vertical-align: middle;
+  -webkit-transform: perspective(1px) translateZ(0);
+  transform: perspective(1px) translateZ(0);
+  box-shadow: 0 0 1px rgba(0, 0, 0, 0);
+  position: relative;
+  overflow: hidden;
+}
+.hvr-underline-from-left:before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  right: 100%;
+  bottom: 0;
+  background: #003b8b;
+  height: 4px;
+  -webkit-transition-property: right;
+  transition-property: right;
+  -webkit-transition-duration: 0.3s;
+  transition-duration: 0.3s;
+  -webkit-transition-timing-function: ease-out;
+  transition-timing-function: ease-out;
+}
+.hvr-underline-from-left:hover:before, .hvr-underline-from-left:focus:before, .hvr-underline-from-left:active:before {
+  right: 0;
+}
+
+/*efeito trocar aba do menu profile*/
+.switch-tabs {
+  position: relative;
+  display: flex;
+  gap: 8px;
+}
+.switch-tabs .btn {
+  position: relative;
+  z-index: 1;
+  color: #0d6efd;
+  border: 1px solid #0d6efd;
+  background: transparent;
+  transition: color 0.3s, background 0.3s;
+  padding: 8px 16px;
+  border-radius: 4px 4px 0 0;
+  cursor: pointer;
+  flex-grow: 1; 
+  text-align: center;
+}
+
+.switch-tabs .btn.active {
+  color: #fff;
+  background: #0d6efd;
+  box-shadow: 0 2px 8px rgba(13, 110, 253, 0.15);
+}
+
+.switch-tabs .btn:not(.active):hover {
+  background: rgba(13, 110, 253, 0.08);
+  color: #003b8b;
+}
+
+.switch-slider {
+  position: absolute;
+  bottom: 0; 
+  left: 0;
+  height: 4px; 
+  background: #0d6efd;
+  border-radius: 2px;
+  transition: left 0.3s ease, width 0.3s ease;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Animação de fade-in */
+.custom-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.25); /* leve transparência */
+  backdrop-filter: blur(2px); /* leve efeito de blur */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1050;
+  opacity: 0;
+  animation: fadeIn 0.25s forwards;
+}
+
+.custom-modal-content {
+  background: #fff;
+  border-radius: 10px;
+  padding: 2rem;
+  max-width: 400px;
+  width: 90%;
+  transform: scale(0.95);
+  animation: popIn 0.25s forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
